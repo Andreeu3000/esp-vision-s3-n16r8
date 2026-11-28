@@ -1,8 +1,12 @@
 from pathlib import Path
 from usb_hid_patch import patch_usb_tree
+from hostname_patch import patch_hostname
 import sys
 
 root = Path(sys.argv[1])
+
+# PATCH_MICROPYTHON_CUSTOM_HOSTNAME
+patch_hostname(root)
 p = root / "platform/usb_auto_download.c"
 s = p.read_text()
 
